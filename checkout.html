@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thanh Toán - FoodApp</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- SweetAlert2 (Quan trọng để hiện thông báo đẹp) -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <!-- CSS Riêng -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-warning" href="index.html">
+                <i class="fas fa-utensils"></i> FOOD APP
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Trang chủ</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">Giới thiệu</a></li>
+                    <li class="nav-item"><a class="nav-link" href="menu.html">Thực đơn</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Liên hệ</a></li>
+                </ul>
+                <a href="cart.html" class="btn btn-outline-dark position-relative">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger cart-badge-count">0</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Nội dung chính -->
+    <div class="container py-4">
+        <!-- Thanh tiến trình (Bước 3 đang Active) -->
+        <div class="steps-container">
+            <div class="step-line"></div>
+            <div class="step completed"><div class="step-circle">✓</div><div>Chọn món</div></div>
+            <div class="step completed"><div class="step-circle">✓</div><div>Giỏ hàng</div></div>
+            <div class="step active"><div class="step-circle">3</div><div>Thanh toán</div></div>
+        </div>
+
+        <div class="row g-5">
+            <!-- Cột Phải: Tóm tắt đơn hàng (Đẩy lên đầu trên mobile nhờ order-md-last) -->
+            <div class="col-md-5 order-md-last">
+                <h4 class="d-flex justify-content-between align-items-center mb-3">
+                    <span class="text-primary">Đơn hàng của bạn</span>
+                    <span class="badge bg-primary rounded-pill cart-badge-count">0</span>
+                </h4>
+                <!-- JS sẽ điền danh sách món vào ID này -->
+                <div id="checkout-summary">
+                    <div class="text-center py-4">
+                        <div class="spinner-border text-primary" role="status"></div>
+                        <p>Đang tải đơn hàng...</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Cột Trái: Form thông tin -->
+            <div class="col-md-7">
+                <h4 class="mb-3">Thông tin giao hàng</h4>
+                <!-- Sự kiện onsubmit gọi hàm handleCheckout trong script.js -->
+                <form onsubmit="handleCheckout(event)">
+                    <div class="row g-3">
+                        <div class="col-12">
+                            <label for="cus-name" class="form-label">Họ và tên</label>
+                            <input type="text" class="form-control" id="cus-name" placeholder="Ví dụ: Nguyễn Văn A" required>
+                        </div>
+
+                        <div class="col-12">
+                            <label for="cus-phone" class="form-label">Số điện thoại</label>
+                            <input type="tel" class="form-control" id="cus-phone" placeholder="Ví dụ: 0909 123 456" required>
+                        </div>
+
+                        <div class="col-12">
+                            <label for="cus-address" class="form-label">Địa chỉ nhận hàng</label>
+                            <textarea class="form-control" id="cus-address" rows="3" placeholder="Số nhà, tên đường, phường/xã..." required></textarea>
+                        </div>
+
+                        <div class="col-12">
+                            <label class="form-label">Ghi chú (Tùy chọn)</label>
+                            <textarea class="form-control" rows="2" placeholder="Ví dụ: Không bỏ hành, cay nhiều..."></textarea>
+                        </div>
+
+                        <hr class="my-4">
+
+                        <h4 class="mb-3">Phương thức thanh toán</h4>
+
+                        <div class="my-3">
+                            <div class="form-check">
+                                <input id="credit" name="paymentMethod" type="radio" class="form-check-input" checked required>
+                                <label class="form-check-label" for="credit">Thanh toán khi nhận hàng (COD)</label>
+                            </div>
+                            <div class="form-check">
+                                <input id="debit" name="paymentMethod" type="radio" class="form-check-input" required>
+                                <label class="form-check-label" for="debit">Chuyển khoản ngân hàng (QR Code)</label>
+                            </div>
+                        </div>
+
+                        <hr class="my-4">
+
+                        <button class="btn btn-warning w-100 btn-lg fw-bold text-white shadow-sm" type="submit">
+                            XÁC NHẬN ĐẶT HÀNG
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>© 2025 FoodApp. All rights reserved.</footer>
+
+    <!-- Script JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>

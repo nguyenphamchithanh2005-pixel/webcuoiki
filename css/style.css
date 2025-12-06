@@ -1,0 +1,59 @@
+/* css/style.css */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f8f9fa;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Navbar */
+.navbar { box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+.nav-link { font-weight: 500; transition: color 0.3s; }
+.nav-link.active { color: #ffc107 !important; font-weight: 700; }
+.nav-link:hover { color: #ffc107; }
+
+/* Footer dính đáy */
+footer {
+    margin-top: auto;
+    background-color: #343a40;
+    color: white;
+    padding: 20px 0;
+    text-align: center;
+}
+
+/* Card sản phẩm */
+.card-img-top {
+    height: 200px;
+    object-fit: cover;
+    transition: transform 0.3s;
+}
+.card:hover .card-img-top { transform: scale(1.05); }
+.product-card { transition: all 0.3s; cursor: pointer; }
+.product-card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.1) !important; }
+
+/* Thanh tiến trình (Steps) */
+.steps-container {
+    display: flex; justify-content: space-between; margin-bottom: 30px; position: relative; max-width: 600px; margin: 0 auto 30px;
+}
+.step-line {
+    position: absolute; top: 20px; left: 0; width: 100%; height: 4px; background: #e9ecef; z-index: 0;
+}
+.step {
+    position: relative; z-index: 1; text-align: center; background: #f8f9fa; padding: 0 10px;
+}
+.step-circle {
+    width: 40px; height: 40px; background: #e9ecef; color: #6c757d; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; font-weight: bold;
+    margin: 0 auto 10px; border: 2px solid #fff;
+}
+.step.active .step-circle { background: #0d6efd; color: #fff; box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.2); }
+.step.completed .step-circle { background: #198754; color: white; }
+
+/* Animation fade in */
+@keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+.fade-in { animation: fadeIn 0.5s ease-in-out; }
+
+/* Nút bộ lọc */
+.filter-btn { min-width: 120px; transition: all 0.3s; }
+.filter-btn:hover { transform: translateY(-2px); }

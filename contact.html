@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Liên Hệ - HAOHAO</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- SweetAlert2 (Quan trọng để hiện thông báo đẹp) -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <!-- CSS Riêng -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-warning" href="index.html"><i class="fas fa-utensils"></i> HAO HAO</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Trang chủ</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">Giới thiệu</a></li>
+                    <li class="nav-item"><a class="nav-link" href="menu.html">Thực đơn</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="contact.html">Liên hệ</a></li>
+                </ul>
+                <a href="cart.html" class="btn btn-outline-dark position-relative"><i class="fas fa-shopping-cart"></i><span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger cart-badge-count">0</span></a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container py-5">
+        <h2 class="text-center mb-5">Liên Hệ Hỗ Trợ</h2>
+        <div class="row g-5">
+            <!-- Cột thông tin -->
+            <div class="col-md-5">
+                <div class="p-4 bg-white shadow-sm rounded h-100">
+                    <h4>Thông tin liên lạc</h4>
+                    <p class="mt-4"><i class="fas fa-map-marker-alt text-warning me-2"></i> 123 Đường Nguyễn Văn Tạo, Nhà Bè, TP.HCM</p>
+                    <p><i class="fas fa-phone text-warning me-2"></i> 0123 456 789</p>
+                    <p><i class="fas fa-envelope text-warning me-2"></i> hotro@haohaofood.com</p>
+                    <hr>
+                    <p class="text-muted small">Giờ làm việc: 8:00 - 22:00 (Hàng ngày)</p>
+                </div>
+            </div>
+
+            <!-- Cột Form gửi tin nhắn -->
+            <div class="col-md-7">
+                <!-- QUAN TRỌNG: onsubmit gọi hàm handleContact -->
+                <form class="p-4 bg-white shadow-sm rounded" onsubmit="handleContact(event)">
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Họ và tên</label>
+                        <!-- QUAN TRỌNG: id="contact-name" để JS lấy được tên -->
+                        <input type="text" class="form-control" id="contact-name" placeholder="Nhập tên của bạn" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Email</label>
+                        <input type="email" class="form-control" placeholder="email@example.com" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Nội dung</label>
+                        <textarea class="form-control" rows="4" placeholder="Bạn cần hỗ trợ gì không?" required></textarea>
+                    </div>
+                    <button class="btn btn-warning w-100 text-white fw-bold py-2 shadow-sm">GỬI TIN NHẮN</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <footer>© 2025 HAOHAO.</footer>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>
